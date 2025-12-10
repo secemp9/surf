@@ -46,7 +46,7 @@ distclean: clean
 dist: distclean
 	mkdir -p surf-$(VERSION)
 	cp -R LICENSE Makefile config.mk config.def.h README \
-	    surf-open.sh arg.h TODO.md surf.png \
+	    surf-open.sh arg.h TODO.md surf.png surf.desktop \
 	    surf.1 common.h $(SRC) $(WSRC) surf-$(VERSION)
 	tar -cf surf-$(VERSION).tar surf-$(VERSION)
 	gzip surf-$(VERSION).tar
@@ -64,6 +64,12 @@ install: all
 	mkdir -p $(DESTDIR)$(MANPREFIX)/man1
 	sed "s/VERSION/$(VERSION)/g" < surf.1 > $(DESTDIR)$(MANPREFIX)/man1/surf.1
 	chmod 644 $(DESTDIR)$(MANPREFIX)/man1/surf.1
+	mkdir -p $(DESTDIR)$(APPPREFIX)
+	cp -f surf.desktop $(DESTDIR)$(APPPREFIX)
+	chmod 644 $(DESTDIR)$(APPPREFIX)/surf.desktop
+	mkdir -p $(DESTDIR)$(ICONPREFIX)
+	cp -f surf.png $(DESTDIR)$(ICONPREFIX)
+	chmod 644 $(DESTDIR)$(ICONPREFIX)/surf.png
 
 uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/bin/surf
@@ -71,6 +77,8 @@ uninstall:
 	for wlib in $(WLIB); do \
 	    rm -f $(DESTDIR)$(LIBDIR)/$$wlib; \
 	done
+	rm -f $(DESTDIR)$(APPPREFIX)/surf.desktop
+	rm -f $(DESTDIR)$(ICONPREFIX)/surf.png
 	- rmdir $(DESTDIR)$(LIBDIR)
 
 .PHONY: all options distclean clean dist install uninstall

@@ -8,6 +8,8 @@ PREFIX = /usr/local
 MANPREFIX = $(PREFIX)/share/man
 LIBPREFIX = $(PREFIX)/lib
 LIBDIR = $(LIBPREFIX)/surf
+APPPREFIX = $(PREFIX)/share/applications
+ICONPREFIX = $(PREFIX)/share/pixmaps
 
 X11INC = `pkg-config --cflags x11`
 X11LIB = `pkg-config --libs x11`
